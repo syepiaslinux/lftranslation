@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Novel Translation List</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="icon" href="assets/img/favicon.png" type="image/png">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <a href="index.html" class="logo">Novel Translation List</a>
+            <nav class="nav">
+                <a href="index.html" class="nav-link">Beranda</a>
+                <a href="novels.html" class="nav-link">Novel</a>
+                <a href="about.html" class="nav-link">Tentang</a>
+            </nav>
+            <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme">
+                <span class="theme-icon">🌙</span>
+            </button>
+            <button class="menu-toggle" aria-label="Toggle menu">
+                <span class="hamburger"></span>
+            </button>
+        </div>
+    </header>
+
+    <main class="main">
+        <section class="hero">
+            <div class="container">
+                <h1>Selamat Datang di Novel Translation List</h1>
+                <p class="subtitle">Temukan novel-fantranslation terbaru dengan mudah</p>
+            </div>
+        </section>
+
+        <section class="featured-novels">
+            <div class="container">
+                <h2 class="section-title">Novel Terbaru</h2>
+                <div class="novel-grid" id="novel-list">
+                    <!-- Novel cards will be loaded here -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Novel Translation List. Semua hak dilindungi.</p>
+        </div>
+    </footer>
+
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/theme-toggle.js"></script>
+    <script src="assets/js/novel-loader.js"></script>
+</body>
+</html>

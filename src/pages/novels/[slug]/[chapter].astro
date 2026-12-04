@@ -50,30 +50,30 @@ const chapterNumber = chapter.chapterNumber;
   <Header />
   
   <main class="max-w-3xl mx-auto px-4 py-8">
-    <a href={`${base}/`} class="text-[#b2aa9b] hover:text-[#e9e4da] mb-8 inline-block">
-      ← Home
+    <a href={`${base}/novels/${novel.slug}/`} class="text-muted hover:text-foreground mb-8 inline-block transition-colors">
+      ← {novel.title}
     </a>
     
     <div class="mb-8">
-      <h1 class="text-3xl font-bold text-[#e9e4da]">{title}</h1>
+      <h1 class="text-3xl font-bold text-foreground">{title}</h1>
     </div>
     
-    <article class="prose leading-[1.8] max-w-none prose-invert max-w-none prose-headings:text-[#e9e4da] prose-p:text-[#b2aa9b] prose-li:text-[#b2aa9b] prose-blockquote:text-[#b2aa9b]">
+    <article class="prose leading-[1.8] max-w-none text-foreground prose-p:text-foreground prose-headings:text-foreground prose-li:text-foreground prose-blockquote:text-muted prose-strong:text-foreground">
       <Content />
     </article>
     
-    <div class="mt-12 pt-6 border-t border-[#33302b] flex justify-between">
+    <div class="mt-12 pt-6 border-t border-line flex justify-between items-center">
       <a 
         href={prev ? `${base}/novels/${novel.slug}/${prev.slug}/` : '#'}
-        class={`text-[#b2aa9b] hover:text-[#e9e4da] ${!prev ? 'opacity-50 cursor-not-allowed pointer-events-none' : ''}`}>
+        class={`text-muted hover:text-foreground transition-colors ${!prev ? 'opacity-40 cursor-not-allowed pointer-events-none' : ''}`}>
         ← Prev
       </a>
-      <span class="text-[#b2aa9b] text-sm">
+      <span class="text-muted text-sm font-medium">
         Chapter {chapterNumber} of {totalChapters}
       </span>
       <a 
         href={next ? `${base}/novels/${novel.slug}/${next.slug}/` : '#'}
-        class={`text-[#b2aa9b] hover:text-[#e9e4da] ${!next ? 'opacity-50 cursor-not-allowed pointer-events-none' : ''}`}>
+        class={`text-muted hover:text-foreground transition-colors ${!next ? 'opacity-40 cursor-not-allowed pointer-events-none' : ''}`}>
         Next →
       </a>
     </div>

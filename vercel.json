@@ -1,0 +1,10 @@
+{
+  "outputDirectory": "dist",
+  "cleanURLs": true,
+  "rewrites": [
+    {
+      "source": "/lftranslation/(.*)",
+      "destination": "/$1"
+    }
+  ]
+}

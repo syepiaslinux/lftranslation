@@ -1,0 +1,28 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import NovelCard from '../components/NovelCard.astro';
+import novels from '../data/novels/_meta.json';
+
+const sortedNovels = [...novels].sort((a, b) => new Date(b.lastUpdated).getTime() - new Date(a.lastUpdated).getTime());
+---
+
+<Layout title="LF Translation - Read Translated Novels">
+  <Header />
+  
+  <main class="max-w-4xl mx-auto px-4">
+    <section class="py-16 text-center">
+      <h1 class="text-5xl md:text-6xl font-bold mb-6 text-[#e9e4da]"></h1>
+    </section>
+    
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {sortedNovels.map((novel) => (
+        <NovelCard {novel} />
+      ))}
+    </div>
+  </main>
+  
+  <footer class="mt-20 py-8 border-t border-[#33302b] text-center text-[#b2aa9b] text-sm">
+    <p>© 2026 LFTranslation</p>
+  </footer>
+</Layout>

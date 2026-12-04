@@ -1,0 +1,77 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import Header from '../../../components/Header.astro';
+import { getNovels } from '../../../data/novels';
+
+export async function getStaticPaths() {
+  const novels = getNovels();
+  const allChapters = import.meta.glob('../../../data/novels/**/*.md', { eager: true });
+  
+  const paths = [];
+  
+  for (const novel of novels) {
+    const novelChapters = Object.entries(allChapters)
+      .filter(([path]) => path.includes(`/data/novels/${novel.slug}/`))
+      .map(([path, file]: [string, any]) => {
+        const slug = path.split('/').pop()?.replace('.md', '') || '';
+        return {
+          slug,
+          ...file.frontmatter,
+          Content: file.Content
+        };
+      })
+      .sort((a, b) => a.chapterNumber - b.chapterNumber);
+      
+    for (let i = 0; i < novelChapters.length; i++) {
+      const chapter = novelChapters[i];
+      const prev = i > 0 ? novelChapters[i - 1] : null;
+      const next = i < novelChapters.length - 1 ? novelChapters[i + 1] : null;
+      paths.push({
+        params: { slug: novel.slug, chapter: chapter.slug },
+        props: { novel, chapter, prev, next, novelChapters, totalChapters: novelChapters.length },
+      });
+    }
+  }
+  
+  return paths;
+}
+
+const { novel, chapter, prev, next, novelChapters, totalChapters } = Astro.props;
+const { Content } = chapter;
+const title = chapter.title || `Chapter ${chapter.chapterNumber}`;
+const chapterNumber = chapter.chapterNumber;
+---
+
+<Layout title={`${novel.title} - ${title}`}>
+  <Header />
+  
+  <main class="max-w-3xl mx-auto px-4 py-8">
+    <a href="/" class="text-[#b2aa9b] hover:text-[#e9e4da] mb-8 inline-block">
+      ← Home
+    </a>
+    
+    <div class="mb-8">
+      <h1 class="text-3xl font-bold text-[#e9e4da]">{title}</h1>
+    </div>
+    
+    <article class="prose leading-[1.8] max-w-none prose-invert max-w-none prose-headings:text-[#e9e4da] prose-p:text-[#b2aa9b] prose-li:text-[#b2aa9b] prose-blockquote:text-[#b2aa9b]">
+      <Content />
+    </article>
+    
+    <div class="mt-12 pt-6 border-t border-[#33302b] flex justify-between">
+      <a 
+        href={prev ? `/novels/${novel.slug}/${prev.slug}/` : '#'}
+        class="text-[#b2aa9b] hover:text-[#e9e4da] ${!prev ? 'opacity-50 cursor-not-allowed pointer-events-none' : ''}">
+        ← Prev
+      </a>
+      <span class="text-[#b2aa9b] text-sm">
+        Chapter {chapterNumber} of {totalChapters}
+      </span>
+      <a 
+        href={next ? `/novels/${novel.slug}/${next.slug}/` : '#'}
+        class="text-[#b2aa9b] hover:text-[#e9e4da] ${!next ? 'opacity-50 cursor-not-allowed pointer-events-none' : ''}">
+        Next →
+      </a>
+    </div>
+  </main>
+</Layout>

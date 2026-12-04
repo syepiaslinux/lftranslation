@@ -1,0 +1,82 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import Header from '../../../components/Header.astro';
+import { getNovels } from '../../../data/novels';
+
+export async function getStaticPaths() {
+  const novels = getNovels();
+  return novels.map((novel) => ({
+    params: { slug: novel.slug },
+    props: { novel },
+  }));
+}
+
+const { novel } = Astro.props;
+
+const allChapters = import.meta.glob('../../../data/novels/**/*.md', { eager: true });
+const novelChapters = Object.entries(allChapters)
+  .filter(([path]) => path.includes(`/data/novels/${novel.slug}/`))
+  .map(([path, file]: [string, any]) => {
+    const slug = path.split('/').pop()?.replace('.md', '') || '';
+    return {
+      slug,
+      ...file.frontmatter
+    };
+  })
+  .sort((a, b) => a.chapterNumber - b.chapterNumber);
+---
+
+<Layout title={`${novel.title} - LFTranslation`}>
+  <Header />
+  
+  <main class="max-w-4xl mx-auto px-4 py-8">
+    <a href="/" class="text-[#b2aa9b] hover:text-[#e9e4da] mb-8 inline-block">
+      ← Home
+    </a>
+    
+    <div class="grid md:grid-cols-4 gap-8 mb-12">
+      <div class="md:col-span-1">
+        <img 
+          src={`/images/${novel.slug}-cover.png`} 
+          alt={novel.title}
+          class="aspect-[3/4] object-cover object-top rounded-xl shadow-2xl w-full max-w-[300px]"
+          onerror="this.src='https://via.placeholder.com/400x600/201f1c/e9e4da?text=No+Cover'"
+        />
+      </div>
+      
+      <div class="md:col-span-3 space-y-4">
+        <h1 class="text-4xl font-bold text-[#e9e4da]">{novel.title}</h1>
+        <p class="text-[#b2aa9b] font-serif text-xl leading-[1.65] max-w-[42rem] whitespace-pre-line">{novel.description}</p>
+        
+        <div class="flex flex-wrap gap-2">
+          {novel.genres?.map((g) => (
+            <span class="px-3 py-1 bg-[#33302b] text-[#b2aa9b] rounded-lg text-sm">{g}</span>
+          ))}
+        </div>
+        
+        <div class="flex gap-6 text-[#b2aa9b]">
+          <span>Chapters: {novelChapters.length}</span>
+          <span class="px-2 py-1 bg-[#33302b] rounded text-xs">
+            Completed
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    <div class="grid gap-3">
+      {novelChapters.map((chapter) => (
+        <a 
+          href={`/novels/${novel.slug}/${chapter.slug}/`}
+          class="flex justify-between items-center p-4 bg-[#201f1c] border border-[#33302b] rounded-xl hover:border-[#4a463e] transition-all"
+        >
+          <div>
+            <span class="text-xs text-[#b2aa9b] uppercase tracking-wider">
+              Chapter {chapter.chapterNumber}
+            </span>
+            <h3 class="font-semibold text-lg text-[#e9e4da] mt-1">{chapter.title}</h3>
+          </div>
+        </a>
+      ))}
+    </div>
+  </main>
+</Layout>

@@ -16,13 +16,13 @@ const { novel } = Astro.props;
         onerror="this.src='https://via.placeholder.com/400x600/201f1c/e9e4da?text=No+Cover'"
       />
       {novel.status === 'completed' && (
-        <span class="absolute top-3 right-3 bg-[#e08a72]/90 text-white font-medium px-2 py-0.5 rounded text-xs">
+        <span class="absolute top-3 right-3 bg-primary text-white font-medium px-2 py-0.5 rounded text-xs">
           Completed
         </span>
       )}
     </div>
     <div class="p-4">
-      <h3 class="font-bold text-lg text-foreground line-clamp-2 group-hover:text-[#e08a72] transition-colors">
+      <h3 class="font-bold text-lg text-foreground line-clamp-2 group-hover:text-primary transition-colors">
         {novel.title}
       </h3>
     </div>

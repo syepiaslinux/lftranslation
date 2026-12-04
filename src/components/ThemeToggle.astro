@@ -1,0 +1,59 @@
+---
+const { theme = 'light', onToggle } = Astro.props;
+---
+
+<button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme">
+  <svg class="theme-icon w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/>
+  </svg>
+</button>
+
+<style>
+  .theme-toggle {
+    background: var(--card);
+    border: 2px solid var(--border);
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    color: var(--text);
+  }
+  .theme-toggle:hover {
+    background-color: var(--border);
+    transform: translateY(-2px);
+  }
+</style>
+
+<script is:inline>
+  const savedTheme = localStorage.getItem('theme') || 'light';
+  document.documentElement.setAttribute('data-theme', savedTheme);
+  updateThemeIcon(savedTheme);
+  
+  function updateThemeIcon(theme) {
+    const iconContainer = document.querySelector('.theme-icon');
+    if (iconContainer) {
+      if (theme === 'dark') {
+        // Sun icon for dark mode (clicking toggles to light)
+        iconContainer.innerHTML = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>';
+      } else {
+        // Moon icon for light mode (clicking toggles to dark)
+        iconContainer.innerHTML = '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/>';
+      }
+    }
+  }
+  
+  const themeToggle = document.getElementById('theme-toggle');
+  if (themeToggle) {
+    themeToggle.addEventListener('click', () => {
+      const currentTheme = document.documentElement.getAttribute('data-theme');
+      const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', newTheme);
+      localStorage.setItem('theme', newTheme);
+      updateThemeIcon(newTheme);
+    });
+  }
+</script>

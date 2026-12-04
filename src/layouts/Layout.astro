@@ -5,7 +5,7 @@ const base = withBase('');
 
 const { title = "LFTranslation" } = Astro.props;
 ---
-<html lang="en">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -16,7 +16,11 @@ const { title = "LFTranslation" } = Astro.props;
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   </head>
-  <body class="bg-[#171614] text-[#e9e4da] min-h-screen font-['Inter',sans-serif] antialiased antialiased">
+  <body class="bg-surface text-foreground min-h-screen font-['Inter',sans-serif] antialiased transition-colors duration-300">
     <slot />
+    <script>
+      const savedTheme = localStorage.getItem('theme') || 'light';
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    </script>
   </body>
 </html>

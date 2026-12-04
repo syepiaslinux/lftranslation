@@ -34,7 +34,7 @@ const novelChapters = Object.entries(allChapters)
   <Header />
   
   <main class="max-w-4xl mx-auto px-4 py-8">
-    <a href={`${base}/`} class="text-[#b2aa9b] hover:text-[#e9e4da] mb-8 inline-block">
+    <a href={`${base}/`} class="text-muted hover:text-foreground mb-8 inline-block">
       ← Home
     </a>
     
@@ -49,18 +49,18 @@ const novelChapters = Object.entries(allChapters)
       </div>
       
       <div class="md:col-span-3 space-y-4">
-        <h1 class="text-4xl font-bold text-[#e9e4da]">{novel.title}</h1>
-        <p class="text-[#b2aa9b] font-serif text-xl leading-[1.65] max-w-[42rem] whitespace-pre-line">{novel.description}</p>
+        <h1 class="text-4xl font-bold text-foreground">{novel.title}</h1>
+        <p class="text-muted font-serif text-xl leading-[1.65] max-w-[42rem] whitespace-pre-line">{novel.description}</p>
         
         <div class="flex flex-wrap gap-2">
           {(novel.genres ?? novel.genre ?? []).map((g: string) => (
-            <span class="px-3 py-1 bg-[#33302b] text-[#b2aa9b] rounded-lg text-sm">{g}</span>
+            <span class="px-3 py-1 bg-tag text-muted rounded-lg text-sm">{g}</span>
           ))}
         </div>
         
-        <div class="flex gap-6 text-[#b2aa9b]">
+        <div class="flex gap-6 text-muted">
           <span>Chapters: {novelChapters.length}</span>
-          <span class="px-2 py-1 bg-[#33302b] rounded text-xs">
+          <span class="px-2 py-1 bg-tag rounded text-xs">
             Completed
           </span>
         </div>
@@ -71,13 +71,13 @@ const novelChapters = Object.entries(allChapters)
       {novelChapters.map((chapter) => (
         <a 
           href={`${base}/novels/${novel.slug}/${chapter.slug}/`}
-          class="flex justify-between items-center p-4 bg-[#201f1c] border border-[#33302b] rounded-xl hover:border-[#4a463e] transition-all"
+          class="flex justify-between items-center p-4 bg-card border border-line rounded-xl hover:border-line-hover transition-all"
         >
           <div>
-            <span class="text-xs text-[#b2aa9b] uppercase tracking-wider">
+            <span class="text-xs text-muted uppercase tracking-wider">
               Chapter {chapter.chapterNumber}
             </span>
-            <h3 class="font-semibold text-lg text-[#e9e4da] mt-1">{chapter.title}</h3>
+            <h3 class="font-semibold text-lg text-foreground mt-1">{chapter.title}</h3>
           </div>
         </a>
       ))}

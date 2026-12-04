@@ -1,0 +1,30 @@
+/* Theme CSS Variables */
+
+/* Light Theme (default) */
+:root,
+[data-theme='light'] {
+  --bg: #fafaf9;
+  --bg-alt: #f0efed;
+  --text: #1a1a1a;
+  --text-secondary: #6b7280;
+  --border: #e5e5e5;
+  --border-hover: #d4d4d4;
+  --card: #ffffff;
+  --header-bg: rgba(250, 250, 249, 0.8);
+  --accent: #76c893;
+  --tag-bg: #f0f0f0;
+}
+
+/* Dark Theme */
+[data-theme='dark'] {
+  --bg: #171614;
+  --bg-alt: #201f1c;
+  --text: #e9e4da;
+  --text-secondary: #b2aa9b;
+  --border: #33302b;
+  --border-hover: #4a463e;
+  --card: #201f1c;
+  --header-bg: rgba(23, 22, 20, 0.8);
+  --accent: #76c893;
+  --tag-bg: #33302b;
+}

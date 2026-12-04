@@ -6,8 +6,51 @@ const base = withBase('');
 const { showSearch = false, searchQuery = "" } = Astro.props;
 ---
 
-<header class="sticky top-0 z-50 bg-[#171614]/80 backdrop-blur-md border-b border-[#33302b]/60">
+<header class="sticky top-0 z-50 bg-header-bg backdrop-blur-md border-b border-line">
   <div class="max-w-4xl mx-auto px-4 h-16 flex items-center justify-between">
-    <a href={`${base}/`} class="text-xl font-bold text-[#e9e4da]">LFTranslation</a>
+    <a href={`${base}/`} class="text-xl font-bold text-foreground">LFTranslation</a>
+    <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme">
+      <span class="theme-icon">🌙</span>
+    </button>
   </div>
 </header>
+
+<style>
+  .theme-toggle {
+    background: var(--card);
+    border: 2px solid var(--border);
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    color: var(--text);
+  }
+
+  .theme-toggle:hover {
+    background-color: var(--border);
+    transform: translateY(-2px);
+  }
+</style>
+
+<script>
+  const themeToggle = document.getElementById('theme-toggle');
+  const themeIcon = themeToggle?.querySelector('.theme-icon');
+  const currentTheme = localStorage.getItem('theme') || 'light';
+
+  if (themeIcon) {
+    themeIcon.textContent = currentTheme === 'dark' ? '☀️' : '🌙';
+    
+    themeToggle.addEventListener('click', () => {
+      const theme = document.documentElement.getAttribute('data-theme');
+      const newTheme = theme === 'light' ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', newTheme);
+      localStorage.setItem('theme', newTheme);
+      themeIcon.textContent = newTheme === 'dark' ? '☀️' : '🌙';
+    });
+  }
+</script>

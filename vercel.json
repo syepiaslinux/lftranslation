@@ -1,6 +1,5 @@
 {
   "outputDirectory": "dist",
-  "cleanURLs": true,
   "rewrites": [
     {
       "source": "/lftranslation/(.*)",

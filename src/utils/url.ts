@@ -1,4 +1,6 @@
 export function withBase(path: string): string {
-  const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
-  return base ? `${base}${path.startsWith('/') ? path : `/${path}`}` : path;
+  // In build-time (SSR/static generation), BASE_URL is not available
+  // Use static base from astro config
+  const base = '/lftranslation';
+  return base + path;
 }

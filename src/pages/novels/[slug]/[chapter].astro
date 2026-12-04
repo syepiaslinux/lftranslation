@@ -1,5 +1,5 @@
 ---
-import { withBase } from '../../utils/url';
+import { withBase } from '../../../utils/url';
 
 const base = withBase('');
 
@@ -19,8 +19,8 @@ export async function getStaticPaths() {
       .map(([path, file]: [string, any]) => {
         const slug = path.split('/').pop()?.replace('.md', '') || '';
         return {
-          slug,
-          ...file.frontmatter,
+          slug: slug,
+          ...(file.frontmatter || {}),
           Content: file.Content
         };
       })
@@ -50,7 +50,7 @@ const chapterNumber = chapter.chapterNumber;
   <Header />
   
   <main class="max-w-3xl mx-auto px-4 py-8">
-    <a href="/" class="text-[#b2aa9b] hover:text-[#e9e4da] mb-8 inline-block">
+    <a href={`${base}/`} class="text-[#b2aa9b] hover:text-[#e9e4da] mb-8 inline-block">
       ← Home
     </a>
     
@@ -64,16 +64,16 @@ const chapterNumber = chapter.chapterNumber;
     
     <div class="mt-12 pt-6 border-t border-[#33302b] flex justify-between">
       <a 
-        href={prev ? `/novels/${novel.slug}/${prev.slug}/` : '#'}
-        class="text-[#b2aa9b] hover:text-[#e9e4da] ${!prev ? 'opacity-50 cursor-not-allowed pointer-events-none' : ''}">
+        href={prev ? `${base}/novels/${novel.slug}/${prev.slug}/` : '#'}
+        class={`text-[#b2aa9b] hover:text-[#e9e4da] ${!prev ? 'opacity-50 cursor-not-allowed pointer-events-none' : ''}`}>
         ← Prev
       </a>
       <span class="text-[#b2aa9b] text-sm">
         Chapter {chapterNumber} of {totalChapters}
       </span>
       <a 
-        href={next ? `/novels/${novel.slug}/${next.slug}/` : '#'}
-        class="text-[#b2aa9b] hover:text-[#e9e4da] ${!next ? 'opacity-50 cursor-not-allowed pointer-events-none' : ''}">
+        href={next ? `${base}/novels/${novel.slug}/${next.slug}/` : '#'}
+        class={`text-[#b2aa9b] hover:text-[#e9e4da] ${!next ? 'opacity-50 cursor-not-allowed pointer-events-none' : ''}`}>
         Next →
       </a>
     </div>

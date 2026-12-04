@@ -25,11 +25,6 @@ const { novel } = Astro.props;
       <h3 class="font-bold text-lg text-[#e9e4da] line-clamp-2 group-hover:text-[#e08a72] transition-colors">
         {novel.title}
       </h3>
-      <div class="flex gap-2 mt-3">
-        {(novel.genres ?? novel.genre ?? []).map((g: string) => (
-          <span class="px-2 py-0.5 bg-[#33302b] text-[#b2aa9b] rounded text-xs">{g}</span>
-        ))}
-      </div>
     </div>
   </article>
 </a>

@@ -5,6 +5,5 @@
       "source": "/lftranslation/(.*)",
       "destination": "/$1"
     }
-  ],
-  "buildCommand": "npm install --legacy-peer-deps && npm run build"
+  ]
 }

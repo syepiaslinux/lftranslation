@@ -10,10 +10,45 @@ const { showSearch = false, searchQuery = "" } = Astro.props;
   <div class="max-w-4xl mx-auto px-4 h-16 flex items-center justify-between">
     <a href={`${base}/`} class="text-xl font-bold text-foreground">LFTranslation</a>
     <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme">
-      <span class="theme-icon">🌙</span>
+      <svg class="theme-icon w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+        <!-- Moon icon for light mode -->
+        <path d="M21 12.79A9 9 0 0112.21 3a7 7 0 00-1.13 13.89c.31.12.42-.14.42-.31 0-.23-.01-1.02-.01-1.85.02-1.31.54-2.54 1.43-3.45.34-.33.84-.59 1.28-.59.22 0 .43.07.61.2a7.86 7.86 0 015.8 4.48 7.86 7.86 0 01-1.43 6.14z"/>
+      </svg>
     </button>
   </div>
 </header>
+
+<script>
+  // Initialize theme on load
+  const savedTheme = localStorage.getItem('theme') || 'light';
+  document.documentElement.setAttribute('data-theme', savedTheme);
+  updateThemeIcon(savedTheme);
+  
+  function updateThemeIcon(theme) {
+    const icon = document.querySelector('.theme-icon');
+    if (icon) {
+      if (theme === 'dark') {
+        // Sun icon for dark mode
+        icon.innerHTML = '<circle cx="12" cy="12" r="5"/><path d="M12 2v2l3 3M19.93 11.97A7 7 0 101 12.07a7 7 0 0011.93-1.1z"/>';
+      } else {
+        // Moon icon for light mode
+        icon.innerHTML = '<path d="M21 12.79A9 9 0 0112.21 3a7 7 0 00-1.13 13.89c.31.12.42-.14.42-.31 0-.23-.01-1.02-.01-1.85.02-1.31.54-2.54 1.43-3.45.34-.33.84-.59 1.28-.59.22 0 .43.07.61.2a7.86 7.86 0 015.8 4.48 7.86 7.86 0 01-1.43 6.14z"/>';
+      }
+    }
+  }
+  
+  // Toggle theme on click
+  const themeToggle = document.getElementById('theme-toggle');
+  if (themeToggle) {
+    themeToggle.addEventListener('click', () => {
+      const currentTheme = document.documentElement.getAttribute('data-theme') || 'light';
+      const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', newTheme);
+      localStorage.setItem('theme', newTheme);
+      updateThemeIcon(newTheme);
+    });
+  }
+</script>
 
 <style>
   .theme-toggle {
@@ -26,31 +61,11 @@ const { showSearch = false, searchQuery = "" } = Astro.props;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.2rem;
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     color: var(--text);
   }
-
   .theme-toggle:hover {
     background-color: var(--border);
     transform: translateY(-2px);
   }
 </style>
-
-<script>
-  const themeToggle = document.getElementById('theme-toggle');
-  const themeIcon = themeToggle?.querySelector('.theme-icon');
-  const currentTheme = localStorage.getItem('theme') || 'light';
-
-  if (themeIcon) {
-    themeIcon.textContent = currentTheme === 'dark' ? '☀️' : '🌙';
-    
-    themeToggle.addEventListener('click', () => {
-      const theme = document.documentElement.getAttribute('data-theme');
-      const newTheme = theme === 'light' ? 'dark' : 'light';
-      document.documentElement.setAttribute('data-theme', newTheme);
-      localStorage.setItem('theme', newTheme);
-      themeIcon.textContent = newTheme === 'dark' ? '☀️' : '🌙';
-    });
-  }
-</script>
